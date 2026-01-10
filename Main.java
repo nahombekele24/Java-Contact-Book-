@@ -103,27 +103,24 @@ class ContactBook extends ContactOperations {
         }
         System.out.println("Contact not found.");
     }
+@Override
+void updateContact() {
+    System.out.print("Enter name to update: ");
+    String name = scanner.nextLine();
 
-    @Override
-    void updateContact() {
-        System.out.print("Enter name to update: ");
-        String name = scanner.nextLine();
-        for (Contact c : contacts) {
-            if (c.getName().trim().equalsIgnoreCase(name.trim())) {
-                System.out.print("New name: ");
-                c.setName(scanner.nextLine());
-                System.out.print("New phone: ");
-                c.setPhone(scanner.nextLine());
-                System.out.print("New email: ");
-                c.setEmail(scanner.nextLine());
-                saveToFile();
-                System.out.println("Contact updated.");
-                return;
-            }
+    for (Contact c : contacts) {
+        if (c.getName().trim().equalsIgnoreCase(name.trim())) {
+
+            System.out.print("Enter new name: ");
+            String newName = scanner.nextLine();
+            c.setName(newName);
+
+            saveToFile();
+            System.out.println("Contact name updated.");
+            return;
         }
-        System.out.println("Contact not found.");
     }
-
+}
     @Override
     void deleteContact() {
         System.out.print("Enter name to delete: ");
@@ -167,4 +164,5 @@ public class Main {
         } while (choice != 6);
     }
 }
+
 
